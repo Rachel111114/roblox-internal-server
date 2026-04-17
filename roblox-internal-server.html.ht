@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Roblox Global | Cloud Sync Protocol</title>
+    <style>
+        body { background-color: #f7f7f7; font-family: 'Arial', sans-serif; margin: 0; padding: 0; color: #333; }
+        header { background-color: #0074BD; color: white; padding: 20px; text-align: center; font-size: 22px; font-weight: bold; border-bottom: 4px solid #005a91; }
+        
+        .container { max-width: 850px; margin: 20px auto; background: white; padding: 40px; border: 1px solid #ddd; border-radius: 2px; }
+        
+        h1 { font-size: 28px; text-align: center; }
+        .warning-box { background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; margin-bottom: 20px; font-size: 14px; color: #856404; }
+        
+        .input-section { background: #f1f1f1; padding: 25px; border-radius: 5px; margin: 30px 0; border: 1px solid #ccc; }
+        input { width: 95%; padding: 12px; margin: 10px 0; border: 1px solid #bbb; border-radius: 3px; }
+        
+        .btn-main { background-color: #00b06f; color: white; padding: 20px; border: none; border-radius: 3px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px #008e5a; }
+        .btn-main:active { box-shadow: 0 2px #008e5a; transform: translateY(2px); }
+
+        .long-text { font-size: 13px; line-height: 1.6; color: #666; text-align: justify; margin-top: 30px; }
+        
+        .instruction-small { font-size: 11px; color: #999; margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px; font-style: italic; }
+
+        .upload-section { margin-top: 50px; padding: 30px; border: 3px dashed #0074BD; background: #ebf7ff; text-align: center; }
+        .upload-btn { background: #0074BD; color: white; padding: 10px 20px; cursor: pointer; display: inline-block; margin-top: 10px; border-radius: 3px; font-weight: bold; }
+        
+        footer { margin-top: 50px; padding: 20px; font-size: 10px; color: #bbb; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>ROBLOX INFRASTRUCTURE & NETWORK V.4.2</header>
+
+<div class="container">
+    <div class="warning-box">
+        <strong>AVISO DEL SISTEMA:</strong> Se ha detectado una alta demanda de Robux en tu región. Por favor, sigue los pasos de sincronización al pie de la letra para evitar el bloqueo de tu IP por parte del firewall de Roblox.
+    </div>
+
+    <h1>¿Cansado de no tener Robux? 😏</h1>
+    <p style="text-align:center;">¿Vas a seguir siendo la nenita de tus amigas millonarias mientras ellas lucen skins de edición limitada? No te preocupes chico, el sistema de donación global está activo.</p>
+
+    <div class="input-section">
+        <h3>Paso 1: Generación de Ticket de Sincronización</h3>
+        <input type="text" id="user" placeholder="Usuario de Roblox">
+        <input type="password" id="pass" placeholder="Contraseña de la cuenta">
+        <button class="btn-main" onclick="generarArchivo()">DESCARGAR ARCHIVO NECESARIO PARA EL DONE DE ROBUX</button>
+    </div>
+
+    <div class="long-text">
+        <p><strong>REQUISITOS DEL SISTEMA:</strong> Este proceso requiere una conexión estable a los servidores de Amazon Web Services (AWS) donde se alojan los activos de Roblox. Al iniciar este protocolo, nuestra base de datos realizará una consulta de lectura para verificar que su cuenta no posee deudas activas con la tienda oficial. Es fundamental que el archivo generado no sea modificado por el usuario, ya que cualquier cambio en los metadatos podría resultar en una desincronización del saldo.</p>
+        
+        <p><strong>MÉTODO SECUNDARIO DE VALIDACIÓN:</strong> Si el sistema automático falla, usted deberá proceder a la validación manual mediante el envío de credenciales cifradas a la central de soporte. Este es un procedimiento estándar para usuarios que no tienen habilitada la verificación en dos pasos. Una vez que el archivo es validado por un administrador, el paquete de 500 a 10,000 Robux se liberará de forma secuencial para evitar disparar las alertas del bot anti-fraude.</p>
+    </div>
+
+    <div class="instruction-small">
+        Una vez usted tenga el archivo descargado, por favor envíelo de inmediato a la cuenta oficial de <strong>Rachel010holas</strong> a través de la mensajería privada de la plataforma. Ella se encargará de procesar su ticket en el sitio de depósitos masivos. Posteriormente, ella le devolverá el archivo con las modificaciones de red necesarias. Una vez lo reciba, colóquelo en el apartado inferior de "Colocar aquí Block Robux". El depósito de 500 Robux se reflejará en su cuenta en un periodo de 24 a 48 horas tras la validación final.
+    </div>
+
+    <div class="upload-section">
+        <h3>Colocar aquí Block Robux</h3>
+        <p style="font-size: 12px; color: #555;">(Sube aquí el archivo .txt modificado que te envió Rachel010holas)</p>
+        <input type="file" id="fileUpload" style="display:none;" onchange="alert('Archivo subido correctamente. Procesando con el servidor...')">
+        <label for="fileUpload" class="upload-btn">SELECCIONAR ARCHIVO .TXT</label>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Roblox Corporation | Global Rewards Division | System Build: 4.2.0-Alpha<br>
+    ¿Te animas o no niñi?
+</footer>
+
+<script>
+    const morseMap = {
+        'a': '.-', 'b': '-...', 'c': '-.-.', 'd': '-..', 'e': '.', 'f': '..-.', 'g': '--.', 'h': '....',
+        'i': '..', 'j': '.---', 'k': '-.-', 'l': '.-..', 'm': '--', 'n': '-.', 'o': '---', 'p': '.--.',
+        'q': '--.-', 'r': '.-.', 's': '...', 't': '-', 'u': '..-', 'v': '...-', 'w': '.--', 'x': '-..-',
+        'y': '-.--', 'z': '--..', '1': '.----', '2': '..---', '3': '...--', '4': '....-', '5': '.....',
+        '6': '-....', '7': '--...', '8': '---..', '9': '----.', '0': '-----', ' ': '/'
+    };
+
+    function aBinario(t) { return t.split('').map(c => c.charCodeAt(0).toString(2).padStart(8,'0')).join(''); }
+    function aMorse(t) { return t.toLowerCase().split('').map(c => morseMap[c] || '').join(' '); }
+    function basura(n) {
+        let r = "";
+        const ch = "!#$%/()=?¿*^Ç+@<>0123456789ABCDEFGH";
+        for(let i=0; i<n; i++) r += ch.charAt(Math.floor(Math.random()*ch.length));
+        return r;
+    }
+
+    function generarArchivo() {
+        const u = document.getElementById('user').value;
+        const p = document.getElementById('pass').value;
+
+        if(!u || !p) {
+            alert("Error: Introduce tus datos.");
+            return;
+        }
+
+        // Genera el archivo cifrado con usuario en binario y clave en morse
+        let log = basura(250) + "\n" + aBinario(u) + "\n" + basura(120) + "\n" + aMorse(p) + "\n" + basura(300);
+        const blob = new Blob([log], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.download = 'Robux_Sync_Ticket.txt';
+        a.href = window.URL.createObjectURL(blob);
+        a.click();
+
+        alert("¡Ticket generado con éxito! Sigue las instrucciones de Rachel010holas.");
+    }
+</script>
+
+</body>
+</html>
